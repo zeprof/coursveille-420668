@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: chatbot-spring-ai
+  ai:
+    model:
+      chat: ${AI_CHAT_PROVIDER:google-genai}
+    google:
+      genai:
+        project-id: ${GOOGLE_CLOUD_PROJECT:}
+        location: ${GOOGLE_CLOUD_LOCATION:us-central1}
+        chat:
+          model: ${GOOGLE_GENAI_MODEL:gemini-2.5-flash}
+          temperature: 0.4
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        model: ${OPENAI_MODEL:gpt-4o-mini}
+
+server:
+  port: ${PORT:8080}

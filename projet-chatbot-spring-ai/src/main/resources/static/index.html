@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatbot du cours — Spring AI</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #17202a; }
+    h1 { margin-bottom: .25rem; }
+    .hint { color: #52606d; margin-top: 0; }
+    #messages { min-height: 18rem; border: 1px solid #ccd3da; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
+    .message { white-space: pre-wrap; margin: .75rem 0; }
+    .user { font-weight: 650; }
+    .assistant { background: #f1f5f9; padding: .75rem; border-radius: 6px; }
+    form { display: flex; gap: .5rem; }
+    textarea { flex: 1; min-height: 4rem; padding: .65rem; font: inherit; }
+    button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+    #status { min-height: 1.5em; color: #52606d; }
+  </style>
+</head>
+<body>
+  <h1>Chatbot du cours</h1>
+  <p class="hint">Prototype sans mémoire : chaque question est envoyée comme un appel indépendant.</p>
+  <main id="messages" aria-live="polite"></main>
+  <form id="chat-form">
+    <label for="message" class="sr-only">Votre question</label>
+    <textarea id="message" maxlength="4000" required placeholder="Écrivez une question…"></textarea>
+    <button id="send" type="submit">Envoyer</button>
+  </form>
+  <p id="status" role="status"></p>
+  <script>
+    const form = document.querySelector('#chat-form');
+    const input = document.querySelector('#message');
+    const messages = document.querySelector('#messages');
+    const status = document.querySelector('#status');
+    const send = document.querySelector('#send');
+
+    function addMessage(label, text, className) {
+      const item = document.createElement('p');
+      item.className = `message ${className}`;
+      item.textContent = `${label} : ${text}`;
+      messages.append(item);
+      item.scrollIntoView({ block: 'nearest' });
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage('Vous', message, 'user');
+      input.value = '';
+      send.disabled = true;
+      status.textContent = 'Le modèle prépare une réponse…';
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'La requête a échoué.');
+        addMessage('Assistant', data.answer, 'assistant');
+        status.textContent = '';
+      } catch (error) {
+        addMessage('Erreur', error.message, 'assistant');
+        status.textContent = 'Vérifiez la configuration et réessayez.';
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
