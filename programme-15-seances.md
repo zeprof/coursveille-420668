@@ -8,9 +8,9 @@ Chaque séance combine des notions, une démonstration et un atelier. Les durée
 | Séance | Matière principale | Atelier / résultat attendu |
 |---|---|---|
 | 1 | IA générative, LLM, tokens, contexte, prompt, hallucinations; modèle, application d’IA et agent | Lancer le chatbot Spring Boot / Spring AI et suivre une requête simple jusqu’au modèle |
-| 2 | Prompts, messages, paramètres, réponses libres et structurées, validation | Classer ou extraire des données et valider la réponse structurée dans le code |
-| 3 | Spring AI et `ChatClient`; Google Cloud et Vertex AI : projet, activation des API, IAM, région, quotas et identifiants ADC; distinction avec la Gemini Developer API; `DecisionModel` : réponses oui/non, choix et score avec probabilités | Configurer un appel Gemini via Vertex AI; si l’accès Google Cloud n’est pas prêt, utiliser la Gemini Developer API ou un fournisseur de repli. Puis classer des messages étudiants et définir un seuil avec révision humaine lorsque la confiance est insuffisante |
-| 4 | Outils et *function calling* : le modèle propose l’appel, l’application exécute la fonction | Ajouter un outil de calcul, de catalogue ou d’horaire et examiner ses paramètres et ses résultats |
+| 2 | Prompts, messages, paramètres, réponses libres et structurées, validation; première introduction aux *evals* par exemples | Créer un petit jeu de cas entrée/résultat attendu, puis comparer deux prompts et valider la sortie structurée |
+| 3 | Spring AI et `ChatClient`; Google Cloud et Vertex AI : projet, activation des API, IAM, région, quotas et identifiants ADC; distinction avec la Gemini Developer API; `DecisionModel` : réponses oui/non, choix et score avec probabilités | Configurer un appel Gemini via Vertex AI; si l’accès Google Cloud n’est pas prêt, utiliser la Gemini Developer API ou un fournisseur de repli. Puis classer des messages étudiants, évaluer les décisions sur le jeu de cas de la séance 2 et définir un seuil avec révision humaine lorsque la confiance est insuffisante |
+| 4 | Outils et *function calling* : le modèle propose l’appel, l’application exécute la fonction; cas d’évaluation pour les appels d’outils | Ajouter un outil de calcul, de catalogue ou d’horaire et examiner ses paramètres, ses résultats et les cas où le modèle ne devrait pas appeler l’outil |
 | 5 | Agent, workflow, orchestration, état, boucle, planification et conditions d’arrêt | Comparer un workflow déterministe à une boucle agentique limitée |
 | 6 | *Skills* : consignes et procédures réutilisables; différence entre skill, outil et protocole | Écrire un skill pour une tâche pédagogique récurrente et observer son effet |
 | 7 | MCP : hôte, client, serveur; outils, ressources et prompts | Connecter l’application à un serveur MCP existant |
@@ -19,9 +19,15 @@ Chaque séance combine des notions, une démonstration et un atelier. Les durée
 | 10 | Embeddings, recherche sémantique, récupération augmentée par génération (RAG) et citations | Construire un assistant qui répond à partir de documents de cours et signale quand l’information manque |
 | 11 | Sécurité : données sensibles, injection de prompt, permissions, validation et confirmation humaine | Restreindre les outils et exiger une confirmation avant une action qui modifie des données |
 | 12 | Gestion des erreurs, délais, reprises, coûts, latence et observabilité | Tracer les appels du modèle et des outils; diagnostiquer des erreurs simulées |
-| 13 | Évaluation : cas de référence, critères, robustesse, non-déterminisme et comparaison de versions | Évaluer l’agent sur un jeu de cas et analyser les erreurs plutôt que juger une seule réponse |
+| 13 | **Evals (évaluation des systèmes d’IA)** : jeux de données, critères, évaluateurs, robustesse, non-déterminisme et régression | Construire et exécuter une suite d’evals sur un agent; examiner les échecs et comparer deux versions ou configurations |
 | 14 | Frameworks Java : comparaison Spring AI, LangChain4j et introduction facultative à Embabel (actions, buts, planification) | Reprendre un petit scénario avec un autre framework et comparer les abstractions et le contrôle du flux |
-| 15 | Projet intégrateur, présentation, revue et retour critique | Démontrer un agent, son architecture, son évaluation, ses limites et ses choix de sécurité |
+| 15 | Projet intégrateur, présentation, revue et retour critique | Démontrer un agent, son architecture, les résultats de ses evals, ses limites et ses choix de sécurité |
+
+## Place des evals dans le parcours
+
+Les evals sont introduites dès la séance 2 et réutilisées lorsque les étudiants ajoutent une nouvelle capacité : décisions typées, outils, mémoire et RAG. La séance 13 est le bloc principal consacré à leur conception et à leur exécution systématiques; le projet final doit présenter les résultats obtenus.
+
+Les étudiants apprendront à constituer des cas représentatifs avec entrées et résultats attendus, choisir des critères adaptés à la tâche, analyser les erreurs et comparer les changements de prompt, de modèle ou de code. Ils distingueront les tests unitaires déterministes du code classique des evals qui mesurent un comportement probabiliste. Les evals réduisent les angles morts, mais ne prouvent pas qu’un agent est correct dans tous les cas.
 
 ## Pourquoi placer `DecisionModel` en séance 3 ?
 
