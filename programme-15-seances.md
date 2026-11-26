@@ -9,7 +9,7 @@ Chaque séance combine des notions, une démonstration et un atelier. Les durée
 |---|---|---|
 | 1 | IA générative, LLM, tokens, contexte, prompt, hallucinations; modèle, application d’IA et agent | Lancer le chatbot Spring Boot / Spring AI et suivre une requête simple jusqu’au modèle |
 | 2 | Prompts, messages, paramètres, réponses libres et structurées, validation | Classer ou extraire des données et valider la réponse structurée dans le code |
-| 3 | Spring AI et `ChatClient`; configuration des fournisseurs; `DecisionModel` : réponses oui/non, choix et score avec probabilités | Classer des messages étudiants; définir un seuil et prévoir une révision humaine ou une escalade vers un LLM lorsque la confiance est insuffisante |
+| 3 | Spring AI et `ChatClient`; Google Cloud et Vertex AI : projet, activation des API, IAM, région, quotas et identifiants ADC; distinction avec la Gemini Developer API; `DecisionModel` : réponses oui/non, choix et score avec probabilités | Configurer un appel Gemini via Vertex AI; si l’accès Google Cloud n’est pas prêt, utiliser la Gemini Developer API ou un fournisseur de repli. Puis classer des messages étudiants et définir un seuil avec révision humaine lorsque la confiance est insuffisante |
 | 4 | Outils et *function calling* : le modèle propose l’appel, l’application exécute la fonction | Ajouter un outil de calcul, de catalogue ou d’horaire et examiner ses paramètres et ses résultats |
 | 5 | Agent, workflow, orchestration, état, boucle, planification et conditions d’arrêt | Comparer un workflow déterministe à une boucle agentique limitée |
 | 6 | *Skills* : consignes et procédures réutilisables; différence entre skill, outil et protocole | Écrire un skill pour une tâche pédagogique récurrente et observer son effet |
@@ -27,10 +27,18 @@ Chaque séance combine des notions, une démonstration et un atelier. Les durée
 
 La séance 2 présente déjà les sorties structurées. En séance 3, les étudiants peuvent comparer une réponse générée en texte ou selon un schéma avec une décision typée dont les réponses possibles sont définies à l’avance. Cette étape prépare naturellement l’ajout d’outils en séance 4 : l’application peut utiliser une décision pour classer ou router une demande avant qu’un agent n’exécute une action.
 
-Prévoir environ **60 à 90 minutes** pour la notion et l’atelier `DecisionModel`. Utiliser, par exemple, les catégories `horaire`, `inscription`, `contenu du cours` et `autre`, puis demander au code de router automatiquement les réponses au-dessus d’un seuil choisi. Les autres cas sont envoyés en révision humaine. Souligner qu’une probabilité n’est pas une garantie de justesse et que le modèle de décision n’est pas un moteur de règles.
+La configuration de Vertex AI s’insère dans la même séance, au moment de brancher l’application Spring AI à Gemini. Présenter seulement les notions nécessaires pour exécuter et sécuriser un appel : projet Google Cloud, API activée, accès IAM, région prise en charge, quotas et ADC. Comparer brièvement ce mode avec la Gemini Developer API d’AI Studio, qui utilise une clé API. Vérifier à l’avance les crédits, l’accès aux modèles et les régions du projet de cours; prévoir la Developer API ou Ollama comme solution de repli si Vertex AI n’est pas prêt.
+
+Prévoir environ **45 à 60 minutes** pour les concepts et la configuration Vertex AI, puis **60 à 90 minutes** pour la notion et l’atelier `DecisionModel`. Utiliser, par exemple, les catégories `horaire`, `inscription`, `contenu du cours` et `autre`, puis demander au code de router automatiquement les réponses au-dessus d’un seuil choisi. Les autres cas sont envoyés en révision humaine. Souligner qu’une probabilité n’est pas une garantie de justesse et que le modèle de décision n’est pas un moteur de règles.
 
 Jev peut être présenté comme un fournisseur / modèle de décision compatible avec le protocole System One. Il demeure facultatif : l’objectif obligatoire est de comprendre l’interface `DecisionModel`, les décisions typées, l’usage prudent de la confiance et les mécanismes de repli.
 
 ## Projet intégrateur suggéré
 
 Un assistant de soutien aux étudiants peut répondre à partir du plan de cours, classer les demandes avec `DecisionModel`, consulter un horaire par outil ou MCP, puis demander confirmation avant toute modification. Les équipes documentent les permissions, les cas d’évaluation et les limites connues de leur solution.
+
+## Références pour la séance 3
+
+- [Spring AI — Google GenAI Chat et configuration Vertex AI](https://docs.spring.io/spring-ai/reference/api/chat/google-genai-chat.html)
+- [Google Cloud — Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials)
+- [Google Cloud — Gemini et AI Studio](https://cloud.google.com/ai/gemini)
