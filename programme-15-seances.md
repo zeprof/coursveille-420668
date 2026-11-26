@@ -1,0 +1,36 @@
+# Programme du cours — IA agentique
+
+**Durée :** 90 heures · **Format :** 15 séances de 6 heures  
+**Fil conducteur :** construire progressivement une application d’IA, puis lui ajouter des capacités agentiques contrôlées.
+
+Chaque séance combine des notions, une démonstration et un atelier. Les durées détaillées peuvent être adaptées au rythme du groupe et aux pauses.
+
+| Séance | Matière principale | Atelier / résultat attendu |
+|---|---|---|
+| 1 | IA générative, LLM, tokens, contexte, prompt, hallucinations; modèle, application d’IA et agent | Lancer le chatbot Spring Boot / Spring AI et suivre une requête simple jusqu’au modèle |
+| 2 | Prompts, messages, paramètres, réponses libres et structurées, validation | Classer ou extraire des données et valider la réponse structurée dans le code |
+| 3 | Spring AI et `ChatClient`; configuration des fournisseurs; `DecisionModel` : réponses oui/non, choix et score avec probabilités | Classer des messages étudiants; définir un seuil et prévoir une révision humaine ou une escalade vers un LLM lorsque la confiance est insuffisante |
+| 4 | Outils et *function calling* : le modèle propose l’appel, l’application exécute la fonction | Ajouter un outil de calcul, de catalogue ou d’horaire et examiner ses paramètres et ses résultats |
+| 5 | Agent, workflow, orchestration, état, boucle, planification et conditions d’arrêt | Comparer un workflow déterministe à une boucle agentique limitée |
+| 6 | *Skills* : consignes et procédures réutilisables; différence entre skill, outil et protocole | Écrire un skill pour une tâche pédagogique récurrente et observer son effet |
+| 7 | MCP : hôte, client, serveur; outils, ressources et prompts | Connecter l’application à un serveur MCP existant |
+| 8 | Conception et création d’un serveur MCP; contrats et permissions | Exposer des données ou fonctions d’un domaine familier au moyen d’un serveur MCP |
+| 9 | Historique, mémoire conversationnelle, état de tâche et persistance | Ajouter une mémoire conversationnelle et distinguer ce qui est conservé de ce qui est fourni au modèle |
+| 10 | Embeddings, recherche sémantique, récupération augmentée par génération (RAG) et citations | Construire un assistant qui répond à partir de documents de cours et signale quand l’information manque |
+| 11 | Sécurité : données sensibles, injection de prompt, permissions, validation et confirmation humaine | Restreindre les outils et exiger une confirmation avant une action qui modifie des données |
+| 12 | Gestion des erreurs, délais, reprises, coûts, latence et observabilité | Tracer les appels du modèle et des outils; diagnostiquer des erreurs simulées |
+| 13 | Évaluation : cas de référence, critères, robustesse, non-déterminisme et comparaison de versions | Évaluer l’agent sur un jeu de cas et analyser les erreurs plutôt que juger une seule réponse |
+| 14 | Frameworks Java : comparaison Spring AI, LangChain4j et introduction facultative à Embabel (actions, buts, planification) | Reprendre un petit scénario avec un autre framework et comparer les abstractions et le contrôle du flux |
+| 15 | Projet intégrateur, présentation, revue et retour critique | Démontrer un agent, son architecture, son évaluation, ses limites et ses choix de sécurité |
+
+## Pourquoi placer `DecisionModel` en séance 3 ?
+
+La séance 2 présente déjà les sorties structurées. En séance 3, les étudiants peuvent comparer une réponse générée en texte ou selon un schéma avec une décision typée dont les réponses possibles sont définies à l’avance. Cette étape prépare naturellement l’ajout d’outils en séance 4 : l’application peut utiliser une décision pour classer ou router une demande avant qu’un agent n’exécute une action.
+
+Prévoir environ **60 à 90 minutes** pour la notion et l’atelier `DecisionModel`. Utiliser, par exemple, les catégories `horaire`, `inscription`, `contenu du cours` et `autre`, puis demander au code de router automatiquement les réponses au-dessus d’un seuil choisi. Les autres cas sont envoyés en révision humaine. Souligner qu’une probabilité n’est pas une garantie de justesse et que le modèle de décision n’est pas un moteur de règles.
+
+Jev peut être présenté comme un fournisseur / modèle de décision compatible avec le protocole System One. Il demeure facultatif : l’objectif obligatoire est de comprendre l’interface `DecisionModel`, les décisions typées, l’usage prudent de la confiance et les mécanismes de repli.
+
+## Projet intégrateur suggéré
+
+Un assistant de soutien aux étudiants peut répondre à partir du plan de cours, classer les demandes avec `DecisionModel`, consulter un horaire par outil ou MCP, puis demander confirmation avant toute modification. Les équipes documentent les permissions, les cas d’évaluation et les limites connues de leur solution.
