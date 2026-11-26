@@ -65,7 +65,60 @@ set "GOOGLE_GENAI_MODEL=gemini-3.5-flash-lite"
 
 Vérifiez que le modèle choisi est disponible avec le niveau gratuit du projet et que le nom correspond à la version courante de l’API. Ne présumez pas qu’un ancien exemple utilisant Gemini 2.5 est encore sélectionnable.
 
-La configuration Spring AI correspondante utilise les propriétés `spring.ai.google.genai.api-key` et `spring.ai.google.genai.chat.model`. Le starter à employer est `spring-ai-starter-model-google-genai`.
+### Dépendances Maven
+
+Le projet fourni est basé sur Spring Boot 4.2.0, Spring AI 2.1.0 et Java 21. Voici les parties importantes du `pom.xml` :
+
+```xml
+<properties>
+    <java.version>21</java.version>
+    <spring-ai.version>2.1.0</spring-ai.version>
+</properties>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-bom</artifactId>
+            <version>${spring-ai.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+
+<dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-starter-model-google-genai</artifactId>
+    </dependency>
+</dependencies>
+```
+
+Le projet fourni inclut aussi les starters OpenAI et Validation. Consultez son [`pom.xml`](projet-chatbot-spring-ai/pom.xml) pour la version complète. Le BOM gère les versions cohérentes des composants Spring AI; ne donnez pas une version différente à chaque starter.
+
+### Configuration `application.yml`
+
+Exemple minimal pour appeler la Gemini Developer API :
+
+```yaml
+spring:
+  ai:
+    model:
+      chat: google-genai
+    google:
+      genai:
+        api-key: ${SPRING_AI_GOOGLE_GENAI_API_KEY}
+        chat:
+          model: ${GOOGLE_GENAI_MODEL:gemini-3.5-flash-lite}
+          temperature: 0.4
+```
+
+La clé reste dans la variable d’environnement; ne l’inscrivez pas directement dans le YAML. Le [`application.yml`](projet-chatbot-spring-ai/src/main/resources/application.yml) du projet fourni ajoute la configuration Vertex AI et permet de choisir le fournisseur. Quand vous lancez le projet, la variable d’environnement `SPRING_AI_GOOGLE_GENAI_API_KEY` est prioritaire et fait utiliser la Gemini Developer API. Le nom du modèle peut être remplacé avec `GOOGLE_GENAI_MODEL` comme indiqué plus haut.
 
 ## 4. Lancer le chatbot du cours
 
