@@ -16,12 +16,12 @@ Chaque séance combine des notions, une démonstration et un atelier. Les durée
 | 7 | MCP : hôte, client, serveur; outils, ressources et prompts | Connecter l’application à un serveur MCP existant |
 | 8 | Conception et création d’un serveur MCP; contrats et permissions | Exposer des données ou fonctions d’un domaine familier au moyen d’un serveur MCP |
 | 9 | Historique, mémoire conversationnelle, état de tâche et persistance | Ajouter une mémoire conversationnelle et distinguer ce qui est conservé de ce qui est fourni au modèle |
-| 10 | Embeddings, recherche sémantique, récupération augmentée par génération (RAG) et citations | Construire un assistant qui répond à partir de documents de cours et signale quand l’information manque |
-| 11 | Sécurité : données sensibles, injection de prompt, permissions, validation et confirmation humaine | Restreindre les outils et exiger une confirmation avant une action qui modifie des données |
-| 12 | Gestion des erreurs, délais, reprises, coûts, latence et observabilité | Tracer les appels du modèle et des outils; diagnostiquer des erreurs simulées |
-| 13 | **Evals (évaluation des systèmes d’IA)** : jeux de données, critères, évaluateurs, robustesse, non-déterminisme et régression | Construire et exécuter une suite d’evals sur un agent; examiner les échecs et comparer deux versions ou configurations |
-| 14 | Frameworks Java : comparaison Spring AI, LangChain4j et introduction facultative à Embabel (actions, buts, planification) | Reprendre un petit scénario avec un autre framework et comparer les abstractions et le contrôle du flux |
-| 15 | Projet intégrateur, présentation, revue et retour critique | Démontrer un agent, son architecture, les résultats de ses evals, ses limites et ses choix de sécurité |
+| 10 | Embeddings, recherche sémantique, récupération augmentée par génération (RAG) et citations; lancement du projet intégrateur | Construire un assistant documentaire, puis choisir le problème du projet, définir son MVP, son architecture et ses premiers critères de réussite |
+| 11 | Sécurité : données sensibles, injection de prompt, permissions, validation et confirmation humaine | Présenter une première tranche fonctionnelle du projet et son modèle de menaces; restreindre les outils et les actions |
+| 12 | Gestion des erreurs, délais, reprises, coûts, latence et observabilité | Ajouter des traces et des mécanismes de repli; faire une démonstration intermédiaire du projet |
+| 13 | **Evals (évaluation des systèmes d’IA)** : jeux de données, critères, évaluateurs, robustesse, non-déterminisme et régression | Construire et exécuter une suite d’evals sur le projet; analyser les échecs et comparer deux versions ou configurations |
+| 14 | Frameworks Java : comparaison Spring AI, LangChain4j et introduction facultative à Embabel (actions, buts, planification) | Stabiliser le projet, revoir son architecture et, si pertinent, comparer une abstraction de framework sans imposer une réécriture |
+| 15 | Démonstrations du projet intégrateur, revue et retour critique | Présenter l’agent, son architecture, les résultats de ses evals, ses limites et ses choix de sécurité |
 
 ## Place des evals dans le parcours
 
@@ -42,6 +42,17 @@ Jev peut être présenté comme un fournisseur / modèle de décision compatible
 ## Projet intégrateur suggéré
 
 Un assistant de soutien aux étudiants peut répondre à partir du plan de cours, classer les demandes avec `DecisionModel`, consulter un horaire par outil ou MCP, puis demander confirmation avant toute modification. Les équipes documentent les permissions, les cas d’évaluation et les limites connues de leur solution.
+
+Le projet commence à la séance 10 et dispose de **cinq semaines de développement guidé, des séances 11 à 15**. La séance 10 sert au lancement : équipes, problème, public cible, MVP, architecture et critères de réussite. Pendant les séances 11 à 14, réserver environ **90 à 120 minutes de studio d’équipe par bloc de six heures**, en plus du travail entre les séances. La séance 15 est consacrée aux démonstrations et à la revue.
+
+Jalons proposés :
+
+1. **Séance 10 — cadrage :** problème et utilisateurs, limites du MVP, architecture, fournisseur de modèle et critères de réussite.
+2. **Séance 11 — première tranche :** un parcours de bout en bout fonctionnel, avec les permissions et confirmations nécessaires.
+3. **Séance 12 — fiabilité :** gestion des erreurs, traces, coûts et démonstration intermédiaire.
+4. **Séance 13 — Evals :** jeu de cas, résultats de référence, analyse des échecs et corrections prioritaires.
+5. **Séance 14 — stabilisation :** régression, revue de sécurité, documentation et préparation de la démonstration.
+6. **Séance 15 — présentation :** démonstration, résultats d’évaluation, limites et leçons apprises.
 
 ## Références pour la séance 3
 
