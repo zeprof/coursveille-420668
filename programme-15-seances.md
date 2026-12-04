@@ -5,6 +5,8 @@
 
 Chaque séance combine des notions, une démonstration et un atelier. Les durées détaillées peuvent être adaptées au rythme du groupe et aux pauses.
 
+Le [glossaire du cours](glossaire.md) définit les principaux termes et sera enrichi au fil des séances.
+
 | Séance | Matière principale | Atelier / résultat attendu |
 |---|---|---|
 | 1 | IA générative, LLM, tokens, contexte, prompt, hallucinations; modèle, application d’IA et agent | Lancer le chatbot Spring Boot / Spring AI et suivre une requête simple jusqu’au modèle |
