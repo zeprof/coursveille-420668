@@ -12,14 +12,14 @@ Le [glossaire du cours](glossaire.md) définit les principaux termes et sera enr
 | 1 | IA générative, LLM, tokens, contexte, prompt, hallucinations; modèle, application d’IA et agent | Lancer le chatbot Spring Boot / Spring AI et suivre une requête simple jusqu’au modèle |
 | 2 | Prompts, messages, paramètres, réponses libres et structurées, validation; première introduction aux *evals* par exemples | Créer un petit jeu de cas entrée/résultat attendu, puis comparer deux prompts et valider la sortie structurée |
 | 3 | Spring AI et `ChatClient`; Google Cloud et Vertex AI : projet, activation des API, IAM, région, quotas et identifiants ADC; distinction avec la Gemini Developer API; `DecisionModel` : réponses oui/non, choix et score avec probabilités | Configurer un appel Gemini via Vertex AI; si l’accès Google Cloud n’est pas prêt, utiliser la Gemini Developer API ou un fournisseur de repli. Puis classer des messages étudiants, évaluer les décisions sur le jeu de cas de la séance 2 et définir un seuil avec révision humaine lorsque la confiance est insuffisante |
-| 4 | Outils et *function calling* : le modèle propose l’appel, l’application exécute la fonction; cas d’évaluation pour les appels d’outils | Ajouter un outil de calcul, de catalogue ou d’horaire et examiner ses paramètres, ses résultats et les cas où le modèle ne devrait pas appeler l’outil |
+| 4 | Outils et *function calling* : le modèle propose l’appel, l’application exécute la fonction; premières frontières de sécurité, principe du sandboxing et cas d’évaluation d’outils | Ajouter un outil de calcul, de catalogue ou d’horaire; repérer les accès nécessaires, examiner les cas où l’outil ne devrait pas être appelé et discuter de l’endroit où son code s’exécute |
 | 5 | Agent, workflow, orchestration, état, boucle, planification et conditions d’arrêt | Comparer un workflow déterministe à une boucle agentique limitée |
 | 6 | *Skills* : consignes et procédures réutilisables; différence entre skill, outil et protocole | Écrire un skill pour une tâche pédagogique récurrente et observer son effet |
 | 7 | MCP : hôte, client, serveur; outils, ressources et prompts | Connecter l’application à un serveur MCP existant |
 | 8 | Conception et création d’un serveur MCP; contrats et permissions | Exposer des données ou fonctions d’un domaine familier au moyen d’un serveur MCP |
 | 9 | Historique, mémoire conversationnelle, état de tâche et persistance | Ajouter une mémoire conversationnelle et distinguer ce qui est conservé de ce qui est fourni au modèle |
 | 10 | Embeddings, recherche sémantique, récupération augmentée par génération (RAG) et citations; lancement du projet intégrateur | Construire un assistant documentaire, puis choisir le problème du projet, définir son MVP, son architecture et ses premiers critères de réussite |
-| 11 | Sécurité : données sensibles, injection de prompt, permissions, validation et confirmation humaine | Présenter une première tranche fonctionnelle du projet et son modèle de menaces; restreindre les outils et les actions |
+| 11 | Sécurité : données sensibles, injection de prompt, permissions, validation, confirmation humaine et isolation d’exécution | Présenter une première tranche fonctionnelle du projet et son modèle de menaces; restreindre les outils et les actions; démonstration de Docker Sandboxes (`sbx`) et de ses limites |
 | 12 | Gestion des erreurs, délais, reprises, coûts, latence et observabilité | Ajouter des traces et des mécanismes de repli; faire une démonstration intermédiaire du projet |
 | 13 | **Evals (évaluation des systèmes d’IA)** : jeux de données, critères, évaluateurs, robustesse, non-déterminisme et régression | Construire et exécuter une suite d’evals sur le projet; analyser les échecs et comparer deux versions ou configurations |
 | 14 | Frameworks Java : comparaison Spring AI, LangChain4j et introduction facultative à Embabel (actions, buts, planification) | Stabiliser le projet, revoir son architecture et, si pertinent, comparer une abstraction de framework sans imposer une réécriture |
@@ -30,6 +30,12 @@ Le [glossaire du cours](glossaire.md) définit les principaux termes et sera enr
 Les evals sont introduites dès la séance 2 et réutilisées lorsque les étudiants ajoutent une nouvelle capacité : décisions typées, outils, mémoire et RAG. La séance 13 est le bloc principal consacré à leur conception et à leur exécution systématiques; le projet final doit présenter les résultats obtenus.
 
 Les étudiants apprendront à constituer des cas représentatifs avec entrées et résultats attendus, choisir des critères adaptés à la tâche, analyser les erreurs et comparer les changements de prompt, de modèle ou de code. Ils distingueront les tests unitaires déterministes du code classique des evals qui mesurent un comportement probabiliste. Les evals réduisent les angles morts, mais ne prouvent pas qu’un agent est correct dans tous les cas.
+
+## Progression du sandboxing
+
+Introduire le sandboxing dès la séance 4, au moment où l’application commence à exécuter des outils : les étudiants doivent identifier où s’exécute chaque action et quels fichiers, services, secrets et destinations réseau sont accessibles. Reprendre ces limites en profondeur à la séance 11, avec une démonstration de Docker Sandboxes (`sbx`) si les postes et les systèmes d’exploitation du laboratoire le permettent.
+
+Préciser que `sbx` isole surtout des agents de programmation dans une microVM; ce n’est pas un mécanisme qui enferme à lui seul un modèle Gemini distant ou les appels d’outils de toute application Spring AI. Examiner les ressources partagées et les limites réseau avant de considérer un agent comme isolé.
 
 ## Pourquoi placer `DecisionModel` en séance 3 ?
 

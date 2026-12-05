@@ -130,6 +130,12 @@ Glossaire évolutif pour le cours de développement agentique. Les noms anglais 
 - **Garde-fou (guardrail)** — Contrôle qui vérifie ou limite les entrées, les sorties ou les actions d’un système d’IA. Un garde-fou réduit certains risques, sans assurer une protection absolue.
 - **Permission minimale (least privilege)** — Principe qui donne à un agent ou à un outil uniquement les droits nécessaires à sa tâche.
 - **Confirmation d’action (tool approval / human approval)** — Étape où l’application attend qu’une personne autorise un appel d’outil avant son exécution.
+- **Sandbox / bac à sable** — Environnement isolé qui limite ce qu’un programme peut lire, modifier ou contacter. Une sandbox réduit l’impact de certains comportements ou bogues; elle ne rend pas toutes les actions sans risque.
+- **Sandboxing / isolation d’exécution** — Pratique consistant à exécuter du code ou un agent dans un environnement séparé avec des limites explicites sur les fichiers, le réseau, les processus, les ressources et les secrets.
+- **Docker Sandboxes (`sbx`)** — Outil Docker pour lancer des agents de programmation dans des environnements isolés, notamment des microVM. `sbx` sandboxe le processus de l’agent et son environnement; si l’agent appelle un LLM distant, le modèle continue de s’exécuter chez le fournisseur. Les répertoires partagés, les règles réseau et les identifiants transférés restent des limites à examiner.
+- **MicroVM (micro-machine virtuelle)** — Machine virtuelle légère avec son propre noyau, utilisée pour isoler des processus. Docker Sandboxes utilise des microVM pour isoler les agents de programmation des processus et fichiers hôtes, selon les ressources explicitement partagées.
+- **Isolation réseau (network isolation)** — Limitation des connexions qu’un environnement isolé peut établir. Une sandbox qui a accès à Internet ou à des services hôtes peut toujours agir sur ces destinations autorisées.
+- **Espace de travail partagé (shared workspace)** — Répertoire de l’hôte rendu accessible à la sandbox. En mode lecture-écriture, les modifications de l’agent affectent les fichiers partagés même si son processus est isolé.
 - **Secret** — Information d’authentification, comme une clé API ou un jeton. Un secret doit être stocké hors du code source, des dépôts et des journaux accessibles.
 - **Clé API (API key)** — Identifiant utilisé par un programme pour accéder à une API. Elle doit rester côté serveur et être protégée; ne pas l’exposer dans un navigateur ou un dépôt Git.
 - **Authentification** — Vérification de l’identité d’un utilisateur, d’un service ou d’un client.
@@ -177,6 +183,8 @@ Glossaire évolutif pour le cours de développement agentique. Les noms anglais 
 - [Introduction — Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)
 - [Agents et IA agentique — LangChain4j](https://docs.langchain4j.dev/tutorials/agents/)
 - [Framework Embabel](https://github.com/embabel/embabel-agent)
+- [Docker Sandboxes — modèle de sécurité](https://docs.docker.com/ai/sandboxes/security/)
+- [`sbx` — référence CLI Docker](https://docs.docker.com/reference/cli/sbx/)
 - [Gemini API — démarrage](https://ai.google.dev/gemini-api/docs/get-started)
 
 Ce glossaire est un document de cours vivant. Ajouter de nouveaux termes au fil des séances, et préciser les différences de vocabulaire lorsqu’un framework emploie un terme d’une manière particulière.
