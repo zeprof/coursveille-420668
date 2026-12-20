@@ -6,6 +6,7 @@ spring:
       chat: ${AI_CHAT_PROVIDER:google-genai}
     google:
       genai:
+        api-key: ${SPRING_AI_GOOGLE_GENAI_API_KEY:}
         project-id: ${GOOGLE_CLOUD_PROJECT:}
         location: ${GOOGLE_CLOUD_LOCATION:us-central1}
         chat:
