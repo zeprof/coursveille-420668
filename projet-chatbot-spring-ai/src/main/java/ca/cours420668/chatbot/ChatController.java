@@ -3,7 +3,6 @@ package ca.cours420668.chatbot;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,23 +16,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RequestMapping("/api/chat")
 public class ChatController {
 
-    private final ChatClient chatClient;
+    private final ChatService chatService;
 
-    public ChatController(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder
-                .defaultSystem("Tu es un assistant pédagogique clair et concis. "
-                        + "Si tu ne connais pas une réponse, dis-le au lieu de l'inventer.")
-                .build();
+    public ChatController(ChatService chatService) {
+        this.chatService = chatService;
     }
 
     @PostMapping
     public ChatReply chat(@Valid @RequestBody ChatRequest request) {
-        String answer = chatClient.prompt()
-                .user(request.message())
-                .call()
-                .content();
-
-        return new ChatReply(answer == null ? "Le modèle n'a pas retourné de texte." : answer);
+        return new ChatReply(chatService.answer(request.message()));
     }
 
     public record ChatRequest(@NotBlank @Size(max = 4000) String message) {}

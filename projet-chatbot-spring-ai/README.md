@@ -98,9 +98,9 @@ L'API limite la question à 4 000 caractères. La validation protège le contrat
 ## Architecture
 
 ```text
-Navigateur → POST /api/chat → ChatController → Spring AI ChatClient
-                                             → fournisseur LLM
-Navigateur ← réponse JSON ← ChatController ← réponse du modèle
+Navigateur → POST /api/chat → ChatController → ChatService → Spring AI ChatClient
+                                                             → fournisseur LLM
+Navigateur ← réponse JSON ← ChatController ← ChatService ← réponse du modèle
 ```
 
 ## Limites connues du prototype
