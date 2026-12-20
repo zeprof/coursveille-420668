@@ -17,6 +17,25 @@ Spring AI 2.1.0 est aligné sur Spring Boot 4.2. Les versions changent rapidemen
 2. Choisir un fournisseur de modèle et configurer l'authentification correspondante.
 3. Ne jamais enregistrer de clé ou de secret dans le dépôt Git ou dans le code du navigateur.
 
+## Configuration locale avec `.env`
+
+Le dépôt contient un fichier `.env.exemple` qui nomme les variables disponibles. Copiez-le en `.env`, puis ajoutez vos clés dans `.env` :
+
+```bash
+cp .env.exemple .env
+```
+
+Le fichier `.env` est ignoré par Git. Spring Boot ne charge pas automatiquement un fichier `.env`; dans macOS ou Linux, chargez-le dans le terminal avant de lancer l'application :
+
+```bash
+set -a
+source .env
+set +a
+mvn spring-boot:run
+```
+
+Dans PowerShell, définissez les variables nécessaires dans la session avant de lancer `mvn spring-boot:run`, ou utilisez un outil local qui charge les fichiers dotenv. N'envoyez jamais le fichier `.env` dans Git.
+
 ## Option Google Cloud / Vertex AI
 
 Le projet est configuré pour utiliser Google GenAI via Vertex AI par défaut. Il faut un projet Google Cloud où l'API appropriée est activée, des autorisations IAM adéquates, la facturation et les quotas requis, et des identifiants Application Default Credentials (ADC). Un crédit éducatif ne garantit pas automatiquement l'accès à chaque modèle ou région.
