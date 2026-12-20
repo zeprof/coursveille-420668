@@ -19,24 +19,24 @@ Ne placez jamais la clé dans le code Java, dans `application.yml`, dans le navi
 
 ## 2. Définir la clé dans le terminal
 
-Spring AI peut lire la propriété `spring.ai.google.genai.api-key` depuis la variable d’environnement `SPRING_AI_GOOGLE_GENAI_API_KEY`.
+Spring AI peut lire la propriété `spring.ai.google.genai.api-key` depuis la variable d’environnement `GOOGLE_API_KEY`.
 
 **macOS ou Linux (zsh/bash) :**
 
 ```bash
-export SPRING_AI_GOOGLE_GENAI_API_KEY="COLLER_LA_CLE_ICI"
+export GOOGLE_API_KEY="COLLER_LA_CLE_ICI"
 ```
 
 **Windows PowerShell :**
 
 ```powershell
-$env:SPRING_AI_GOOGLE_GENAI_API_KEY = "COLLER_LA_CLE_ICI"
+$env:GOOGLE_API_KEY = "COLLER_LA_CLE_ICI"
 ```
 
 **Windows Invite de commandes :**
 
 ```bat
-set "SPRING_AI_GOOGLE_GENAI_API_KEY=COLLER_LA_CLE_ICI"
+set "GOOGLE_API_KEY=COLLER_LA_CLE_ICI"
 ```
 
 Ces commandes définissent la variable pour le terminal courant et les applications lancées depuis celui-ci. Évitez de l’ajouter à un fichier de configuration partagé ou au dépôt.
@@ -114,13 +114,13 @@ spring:
       chat: google-genai
     google:
       genai:
-        api-key: ${SPRING_AI_GOOGLE_GENAI_API_KEY}
+        api-key: ${GOOGLE_API_KEY}
         chat:
           model: ${GOOGLE_GENAI_MODEL:gemini-3.5-flash-lite}
           temperature: 0.4
 ```
 
-La clé reste dans la variable d’environnement; ne l’inscrivez pas directement dans le YAML. Le [`application.yml`](projet-chatbot-spring-ai/src/main/resources/application.yml) du projet fourni ajoute la configuration Vertex AI et permet de choisir le fournisseur. Quand vous lancez le projet, la variable d’environnement `SPRING_AI_GOOGLE_GENAI_API_KEY` est prioritaire et fait utiliser la Gemini Developer API. Le nom du modèle peut être remplacé avec `GOOGLE_GENAI_MODEL` comme indiqué plus haut.
+La clé reste dans la variable d’environnement; ne l’inscrivez pas directement dans le YAML. Le [`application.yml`](projet-chatbot-spring-ai/src/main/resources/application.yml) du projet fourni ajoute la configuration Vertex AI et permet de choisir le fournisseur. Quand vous lancez le projet, la variable d’environnement `GOOGLE_API_KEY` est prioritaire et fait utiliser la Gemini Developer API. Le nom du modèle peut être remplacé avec `GOOGLE_GENAI_MODEL` comme indiqué plus haut.
 
 ## 4. Lancer le chatbot du cours
 

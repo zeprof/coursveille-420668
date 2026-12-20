@@ -30,24 +30,24 @@ Une nouvelle clé d’autorisation peut prendre jusqu’à une minute avant d’
 
 ## 3. Fournir la clé au projet du cours
 
-Le projet `projet-chatbot-spring-ai` lit la clé dans la variable d’environnement `SPRING_AI_GOOGLE_GENAI_API_KEY`. Définissez-la dans le terminal où vous lancerez l’application.
+Le projet `projet-chatbot-spring-ai` lit la clé dans la variable d’environnement `GOOGLE_API_KEY`. Définissez-la dans le terminal où vous lancerez l’application.
 
 **macOS ou Linux (zsh/bash) :**
 
 ```bash
-export SPRING_AI_GOOGLE_GENAI_API_KEY="COLLER_LA_CLE_ICI"
+export GOOGLE_API_KEY="COLLER_LA_CLE_ICI"
 ```
 
 **Windows PowerShell :**
 
 ```powershell
-$env:SPRING_AI_GOOGLE_GENAI_API_KEY = "COLLER_LA_CLE_ICI"
+$env:GOOGLE_API_KEY = "COLLER_LA_CLE_ICI"
 ```
 
 **Windows Invite de commandes :**
 
 ```bat
-set "SPRING_AI_GOOGLE_GENAI_API_KEY=COLLER_LA_CLE_ICI"
+set "GOOGLE_API_KEY=COLLER_LA_CLE_ICI"
 ```
 
 Remplacez `COLLER_LA_CLE_ICI` par votre clé, sans conserver les guillemets du texte de remplacement. Ces commandes gardent la variable dans le terminal courant; ouvrez un nouveau terminal pour repartir sans cette variable. Ne copiez pas la clé dans `application.yml`, le code Java ou le code du navigateur.
@@ -72,7 +72,7 @@ Cette clé sert à la **Gemini Developer API** appelée depuis Google AI Studio.
 | --- | --- |
 | Le bouton **Create API key** est absent ou désactivé | Vérifiez le compte connecté et les permissions du projet. Un administrateur peut devoir autoriser la création de projets ou de clés. |
 | Aucun projet n’apparaît | Importez le projet Google Cloud depuis **Dashboard → Projects → Import projects**, si vous avez les droits nécessaires. |
-| Spring AI signale une erreur d’authentification | Vérifiez le nom exact `SPRING_AI_GOOGLE_GENAI_API_KEY`, puis relancez l’application depuis le terminal où la variable a été définie. Ne partagez jamais la valeur de la clé dans une capture ou un rapport. |
+| Spring AI signale une erreur d’authentification | Vérifiez le nom exact `GOOGLE_API_KEY`, puis relancez l’application depuis le terminal où la variable a été définie. Ne partagez jamais la valeur de la clé dans une capture ou un rapport. |
 | Une nouvelle clé renvoie immédiatement `401 UNAUTHENTICATED` | Une clé d’autorisation peut demander jusqu’à une minute pour s’activer. Attendez environ une minute et réessayez. |
 | La clé est marquée **Unrestricted** | Une ancienne clé standard sans restriction sera rejetée. Créez une nouvelle clé dans AI Studio ou restreignez l’ancienne clé à la Gemini API si l’interface vous le permet. |
 | Une clé AI Studio ne fonctionne toujours pas avec l’exemple Spring | Vérifiez d’abord la variable d’environnement et la version du modèle. Le projet du cours utilise Spring AI 2.1.0 : validez le démarrage avec une clé créée récemment avant le laboratoire, car la documentation Spring AI décrit l’authentification par clé API sans nommer séparément les nouveaux types de clés Google. |
