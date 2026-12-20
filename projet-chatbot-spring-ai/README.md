@@ -57,7 +57,7 @@ mvn spring-boot:run
 
 Ouvrir [http://localhost:8080](http://localhost:8080).
 
-Le projet utilise `gemini-2.5-flash` comme valeur initiale d'exemple. Vérifier avant le cours le modèle et la région disponibles pour le projet, ainsi que les conditions et quotas associés aux crédits éducatifs.
+Le projet utilise `gemini-3.5-flash-lite` comme valeur initiale d'exemple pour Gemini Developer API. Vérifier avant le cours le modèle et la région disponibles pour le projet, ainsi que les conditions et quotas associés aux crédits éducatifs. Pour OpenAI, la valeur initiale est `gpt-6-luna`; les deux noms peuvent être remplacés dans `.env`.
 
 ## Option OpenAI
 
