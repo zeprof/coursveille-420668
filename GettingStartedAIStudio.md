@@ -8,6 +8,8 @@ Le parcours **Free Tier** permet normalement de faire des appels API sans créer
 
 ## 1. Obtenir une clé dans Google AI Studio
 
+Pour les étapes détaillées de création et de dépannage, consultez le [guide étudiant : créer une clé API Google AI Studio](guides/creer-cle-api-google-ai-studio.md).
+
 1. Ouvrez [Google AI Studio — clés API](https://aistudio.google.com/api-keys) et connectez-vous à un compte Google.
 2. Sélectionnez **Create API key**. AI Studio peut créer un projet Google associé si nécessaire; suivez les indications affichées.
 3. Copiez la clé et conservez-la dans un gestionnaire de secrets ou dans une variable d’environnement locale.
